@@ -2,6 +2,54 @@
 # THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
 # ------------------------------------------------------
 
+type UserDto {
+  id: String!
+  email: String!
+  name: String!
+  surname: String!
+  english: String
+}
+
+type RegisterResponse {
+  id: String!
+}
+
 type Query {
-  getHello: String!
+  getUserById: UserDto!
+}
+
+type Mutation {
+  createUser(input: CreateUserDto!): UserDto!
+  updateUser(input: UpdateUserDto!): UserDto!
+  register(input: RegisterDto!): RegisterResponse!
+  login(data: LoginDto!): RegisterResponse!
+  refreshTokens: Boolean!
+}
+
+input CreateUserDto {
+  name: String!
+  surname: String!
+  email: String!
+  role: String!
+  english: String!
+  password: String!
+}
+
+input UpdateUserDto {
+  name: String
+  surname: String
+  email: String
+  english: String
+}
+
+input RegisterDto {
+  name: String!
+  surname: String!
+  email: String!
+  password: String!
+}
+
+input LoginDto {
+  email: String!
+  password: String!
 }

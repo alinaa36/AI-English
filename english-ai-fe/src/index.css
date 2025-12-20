@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh; 
+  
+  /* Сама заливка */
+  background-image: linear-gradient(
+    to bottom right,  /* bg-gradient-to-br (напрямок) */
+    #0f172a,          /* from-slate-900 (початковий колір - лівий верх) */
+    #581c87,          /* via-purple-900 (проміжний колір - центр) */
+    #0f172a           /* to-slate-900 (кінцевий колір - правий низ) */
+  );
+}
