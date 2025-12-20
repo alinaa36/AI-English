@@ -1,12 +1,5 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
-  output   = "../generated/prisma"
 }
 
 datasource db {
@@ -14,21 +7,47 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+enum EnglishLevel {
+  BEGINNER
+  ELEMENTARY
+  INTERMEDIATE
+  UPPER_INTERMEDIATE
+  ADVANCED
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
 model User {
-  id        Int       @id @default(autoincrement())
+  id        String       @id @default(uuid())
   name      String
-  email     String    @unique
+  surname   String
+  email     String       @unique
   password  String
-  words     UserWord[]
-  createdAt DateTime  @default(now())
+  english   EnglishLevel @default(BEGINNER)
+  userWords UserWord[]
+  role      Role         @default(USER)
+  createdAt DateTime     @default(now())
+}
+
+model Word {
+  id          String     @id @default(uuid())
+  text        String     @unique
+  translation String?
+  example     String?
+  userWords   UserWord[]
 }
 
 model UserWord {
-  id        Int      @id @default(autoincrement())
-  word      String
-  status    String   @default("new")
-  user      User     @relation(fields: [userId], references: [id])
-  userId    Int
-  addedAt   DateTime @default(now())
-}
+  id      String   @id @default(uuid())
+  user    User     @relation(fields: [userId], references: [id])
+  userId  String
+  word    Word     @relation(fields: [wordId], references: [id])
+  wordId  String
+  status  String   @default("new")
+  addedAt DateTime @default(now())
 
+  @@unique([userId, wordId])
+}

@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "User" ALTER COLUMN "surname" DROP DEFAULT,
+ALTER COLUMN "english" SET DEFAULT 'BEGINNER';
