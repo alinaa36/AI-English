@@ -1,19 +1,17 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthForm } from "./components/AuthForm/AuthForm";
-import { Dashboard } from "./components/Dashboard";
-import { OnboardingChecker } from "./components/OnboardingChecker/OnboardingHecker";
-import { EnglishLevelOnboarding } from "./LavelPage";
+import { AuthForm } from "./features/auth/components/AuthForm";
+import { Dashboard } from "./features/dashboard/page/Dashboard";
+import { EnglishLevelOnboarding } from "./features/onboarding/pages/EnglishLevelOnboarding";
+import './index.css';
+import { LoginForm } from "./features/auth/components/LoginForm";
 
 function App() {
   return (
     <BrowserRouter>
-      <OnboardingChecker>
         <Routes>
-          {/* Публічні маршрути */}
           <Route path="/register" element={<AuthForm />} />
-          {/* <Route path="/login" element={<LoginForm />} /> */}
+          <Route path="/login" element={<LoginForm />} />   
 
-          {/* Захищені маршрути */}
           <Route
             path="/onboarding/english-level"
             element={<EnglishLevelOnboarding />}
@@ -21,13 +19,10 @@ function App() {
 
           <Route path="/dashboard" element={<Dashboard />} />
 
-          {/* Редірект на логін за замовчуванням */}
           <Route path="/" element={<Navigate to="/login" replace />} />
 
-          {/* 404 */}
           <Route path="*" element={<Navigate to="/login" replace />} />
         </Routes>
-      </OnboardingChecker>
     </BrowserRouter>
   );
 }
