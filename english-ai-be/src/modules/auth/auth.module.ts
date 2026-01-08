@@ -4,7 +4,7 @@ import { JwtModule } from '@nestjs/jwt';
 import { AuthService } from './services/auth.service';
 import { AuthResolver } from './resolvers/auth.resolver';
 import { PassportModule } from '@nestjs/passport';
-import { AppConfigModule } from 'src/config/config.module';
+import { AppConfigModule } from 'src/config/app/config.module';
 import { JwtStrategy } from '../common/strategy/jwt.access-strategy';
 import { JwtRefreshStrategy } from '../common/strategy/jwt.refresh-strategy';
 

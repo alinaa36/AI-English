@@ -11,7 +11,7 @@ import { RegisterResponse } from '../dto/register-response.dto';
 import { RegisterDto } from '../dto/register.dto';
 import { setAuthCookies } from '../cookies/auth.cookie';
 import { Response } from 'express';
-import { AppConfig } from 'src/config/app.config';
+import { AppConfig } from 'src/config/app/app.config';
 import { JwtPayload } from '../interfeces/payload.interface';
 
 @Injectable()

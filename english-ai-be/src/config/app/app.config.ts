@@ -21,6 +21,11 @@ export class AppConfig {
     port: number;
   };
 
+  readonly cache: {
+    host: string;
+    port: number;
+  };
+
   readonly port: number;
 
   constructor(private configService: ConfigService) {
@@ -46,6 +51,11 @@ export class AppConfig {
       expRefresh: this.configService.get<number>('cookie.expRefresh')!,
       sameSite: this.configService.get<string>('cookie.sameSite')!,
       path: this.configService.get<string>('cookie.path')!,
+    };
+
+    this.cache = {
+      host: this.configService.get<string>('cache.host')!,
+      port: this.configService.get<number>('cache.port')!,
     };
   }
 }

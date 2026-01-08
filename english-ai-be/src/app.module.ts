@@ -2,10 +2,12 @@ import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { join } from 'path';
-import { AppConfigModule } from './config/config.module';
+import { AppConfigModule } from './config/app/config.module';
 import { PrismaModule } from 'prisma/prisma.module';
 import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
+import { RedisModule } from './redis/redis.module';
+import { TextReadingModule } from './modules/text-reading/text-reading.module';
 
 @Module({
   imports: [
@@ -19,6 +21,8 @@ import { AuthModule } from './modules/auth/auth.module';
     PrismaModule,
     UsersModule,
     AuthModule,
+    RedisModule,
+    TextReadingModule
   ],
   providers: [],
 })

@@ -14,8 +14,16 @@ type RegisterResponse {
   id: String!
 }
 
+type TextDto {
+  title: String
+  lang: String
+  text: String
+  cefr_level: String!
+}
+
 type Query {
   getUserById: UserDto!
+  getTextsByLevel(level: String!, page: Float!, limit: Float!): [TextDto!]!
 }
 
 type Mutation {
