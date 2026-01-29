@@ -1,6 +1,6 @@
-import { CEFRLevel } from '../enums/cefr-level.enum';
+import { EnglishLevel } from '@prisma/client';
 import { IPagination } from './pagination.interface';
 
 export interface ITextProvider {
-  findByLevel(level: CEFRLevel, pagination: IPagination);
+  findByLevel(level: EnglishLevel, pagination?: IPagination);
 }

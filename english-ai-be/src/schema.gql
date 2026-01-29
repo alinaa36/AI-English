@@ -16,14 +16,27 @@ type RegisterResponse {
 
 type TextDto {
   title: String
-  lang: String
-  text: String
-  cefr_level: String!
+  content: String
+  level: String!
 }
 
 type Query {
   getUserById: UserDto!
-  getTextsByLevel(level: String!, page: Float!, limit: Float!): [TextDto!]!
+  getTextsByLevel(getText: GetTextDto!): [TextDto!]!
+}
+
+input GetTextDto {
+  level: EnglishLevel!
+  page: Int!
+  limit: Int!
+}
+
+enum EnglishLevel {
+  BEGINNER
+  ELEMENTARY
+  INTERMEDIATE
+  UPPER_INTERMEDIATE
+  ADVANCED
 }
 
 type Mutation {

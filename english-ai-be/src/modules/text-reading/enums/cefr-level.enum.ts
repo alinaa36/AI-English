@@ -1,8 +1,6 @@
-export const enum CEFRLevel {
-  A1 = '',
-  A2 = 'A2',
-  B1 = 'B1',
-  B2 = 'B2',
-  C1 = 'C1',
-  C2 = 'C2',
-}
+import { Field, registerEnumType } from '@nestjs/graphql';
+import { EnglishLevel } from '@prisma/client';
+
+registerEnumType(EnglishLevel, {
+  name: 'EnglishLevel',
+});

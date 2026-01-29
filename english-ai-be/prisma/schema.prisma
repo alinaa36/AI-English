@@ -31,7 +31,7 @@ model User {
   role      Role         @default(USER)
   createdAt DateTime     @default(now())
 
-  readingProgress ReadingProgress[]
+  readingProgress   ReadingProgress[]
   readingStatistics ReadingStatistics[]
 }
 
@@ -54,6 +54,7 @@ model UserWord {
 
   @@unique([userId, wordId])
 }
+
 model Category {
   id    String @id @default(uuid())
   name  String @unique
@@ -61,44 +62,41 @@ model Category {
 }
 
 model Text {
-  id         String       @id @default(uuid())
-  title      String
-  content    String
-  level      EnglishLevel
-  categories Category[]  @relation("TextCategories")
+  id              String            @id @default(uuid())
+  title           String
+  content         String
+  level           EnglishLevel
+  categories      Category[]        @relation("TextCategories")
   readingProgress ReadingProgress[]
 }
 
 model ReadingProgress {
-  id                String   @id @default(uuid())
-  user              User     @relation(fields: [userId], references: [id])
-  userId            String
-  text              Text     @relation(fields: [textId], references: [id])
-  textId            String
+  id     String @id @default(uuid())
+  user   User   @relation(fields: [userId], references: [id])
+  userId String
+  text   Text   @relation(fields: [textId], references: [id])
+  textId String
 
-  currentPosition   Int      
-  totalLength       Int
-  progressPercentage Float    // 0-100%
-  timeSpentSeconds  Int       @default(0)
-  isCompleted       Boolean   @default(false)
-  lastReadAt        DateTime?
-  startedAt         DateTime  @default(now())
-  updatedAt         DateTime  @updatedAt
+  currentPosition    Int
+  totalLength        Int
+  progressPercentage Float // 0-100%
+  timeSpentSeconds   Int       @default(0)
+  isCompleted        Boolean   @default(false)
+  lastReadAt         DateTime?
+  startedAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
 
   @@unique([userId, textId])
 }
 
 model ReadingStatistics {
-  id                   String         @id @default(uuid())
-  user                 User           @relation(fields: [userId], references: [id])
-  userId               String
-  totalTextsRead       Int            @default(0)
-  totalWordsRead       Int            @default(0)      
-  lastReadDate         DateTime?
-  currentStreak        Int            @default(0)
-  longestStreak        Int            @default(0)
-  updatedAt            DateTime       @updatedAt
+  id             String    @id @default(uuid())
+  user           User      @relation(fields: [userId], references: [id])
+  userId         String
+  totalTextsRead Int       @default(0)
+  totalWordsRead Int       @default(0)
+  lastReadDate   DateTime?
+  currentStreak  Int       @default(0)
+  longestStreak  Int       @default(0)
+  updatedAt      DateTime  @updatedAt
 }
-
-
-

@@ -1,12 +1,12 @@
 import axios from 'axios';
-import { CEFRLevel } from '../enums/cefr-level.enum';
 import { IPagination } from '../interfaces/pagination.interface';
 import { ITextProvider } from '../interfaces/text-provider.interface';
 import { Injectable } from '@nestjs/common';
+import { EnglishLevel } from '@prisma/client';
 
 @Injectable()
 export class HuggingFaceAdapter implements ITextProvider {
-  async findByLevel(level: CEFRLevel, pagination: IPagination) {
+  async findByLevel(level: EnglishLevel, pagination: IPagination) {
     const texts = await axios.get(
       `https://datasets-server.huggingface.co/rows?dataset=UniversalCEFR%2Felg_cefr_en&config=default&split=train&offset=${pagination.page}&length=${pagination.limit}`,
     );
