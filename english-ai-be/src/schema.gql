@@ -14,8 +14,29 @@ type RegisterResponse {
   id: String!
 }
 
+type TextDto {
+  title: String
+  content: String
+  level: String!
+}
+
 type Query {
   getUserById: UserDto!
+  getTextsByLevel(getText: GetTextDto!): [TextDto!]!
+}
+
+input GetTextDto {
+  level: EnglishLevel!
+  page: Int!
+  limit: Int!
+}
+
+enum EnglishLevel {
+  BEGINNER
+  ELEMENTARY
+  INTERMEDIATE
+  UPPER_INTERMEDIATE
+  ADVANCED
 }
 
 type Mutation {

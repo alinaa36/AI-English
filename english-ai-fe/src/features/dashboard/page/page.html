@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Language Learning Platform</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, Cantarell, sans-serif;
+        background: #0f0820;
+        min-height: 100vh;
+        color: #ffffff;
+      }
+
+      /* Header */
+      .header {
+        background: linear-gradient(
+          180deg,
+          rgba(26, 6, 45, 0.8) 0%,
+          transparent 100%
+        );
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(168, 85, 247, 0.1);
+        backdrop-filter: blur(20px);
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .logo-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, #a855f7, #6366f1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+        box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+      }
+
+      .header-text h1 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 2px;
+      }
+
+      .header-text p {
+        font-size: 13px;
+        color: #b4a6c6;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .header-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .icon-btn {
+        width: 44px;
+        height: 44px;
+        border: none;
+        background: rgba(168, 85, 247, 0.1);
+        border-radius: 12px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(168, 85, 247, 0.2);
+        font-size: 18px;
+      }
+
+      .icon-btn:hover {
+        background: rgba(168, 85, 247, 0.2);
+        border-color: rgba(168, 85, 247, 0.4);
+        transform: translateY(-2px);
+      }
+
+      .logout-btn {
+        padding: 10px 20px;
+        background: rgba(239, 68, 68, 0.1);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #fca5a5;
+        font-weight: 600;
+        font-size: 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .logout-btn:hover {
+        background: rgba(239, 68, 68, 0.2);
+        transform: translateY(-2px);
+      }
+
+      /* Container */
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 60px 40px;
+      }
+
+      /* Main Grid */
+      .main-grid {
+        display: grid;
+        grid-template-columns: 380px 1fr;
+        gap: 40px;
+        margin-bottom: 50px;
+      }
+
+      /* Left Sidebar */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .section-title {
+        font-size: 14px;
+        color: #8b7aa8;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      .module-card {
+        background: rgba(42, 14, 68, 0.6);
+        border: 1px solid rgba(168, 85, 247, 0.15);
+        border-radius: 18px;
+        padding: 24px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .module-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--accent-color),
+          transparent
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .module-card:hover::before {
+        opacity: 1;
+      }
+
+      .module-card:hover {
+        transform: translateX(8px);
+        border-color: rgba(168, 85, 247, 0.4);
+        background: rgba(42, 14, 68, 0.9);
+        box-shadow: 0 8px 32px rgba(168, 85, 247, 0.2);
+      }
+
+      .module-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 12px;
+      }
+
+      .module-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+      }
+
+      .reading-icon {
+        background: linear-gradient(135deg, #6366f1, #4f46e5);
+        box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+      }
+      .writing-icon {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        box-shadow: 0 4px 16px rgba(245, 158, 11, 0.3);
+      }
+      .listening-icon {
+        background: linear-gradient(135deg, #ec4899, #db2777);
+        box-shadow: 0 4px 16px rgba(236, 72, 153, 0.3);
+      }
+
+      .module-card:nth-child(2) {
+        --accent-color: #6366f1;
+      }
+      .module-card:nth-child(3) {
+        --accent-color: #f59e0b;
+      }
+      .module-card:nth-child(4) {
+        --accent-color: #ec4899;
+      }
+
+      .module-info h3 {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+
+      .module-info p {
+        color: #8b7aa8;
+        font-size: 13px;
+      }
+
+      /* Main Content */
+      .main-content {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+
+      /* Welcome Section */
+      .welcome-section {
+        text-align: center;
+        padding: 50px 40px;
+        background: linear-gradient(
+          135deg,
+          rgba(168, 85, 247, 0.1),
+          rgba(99, 102, 241, 0.1)
+        );
+        border-radius: 24px;
+        border: 1px solid rgba(168, 85, 247, 0.2);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .welcome-section::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(168, 85, 247, 0.1),
+          transparent 50%
+        );
+        animation: pulse 8s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scale(1.1);
+          opacity: 0.8;
+        }
+      }
+
+      .welcome-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .welcome-icon {
+        width: 72px;
+        height: 72px;
+        margin: 0 auto 24px;
+        background: linear-gradient(135deg, #a855f7, #6366f1);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 36px;
+        box-shadow: 0 8px 32px rgba(168, 85, 247, 0.4);
+      }
+
+      .welcome-title {
+        font-size: 32px;
+        font-weight: 800;
+        margin-bottom: 12px;
+        background: linear-gradient(135deg, #ffffff, #c084fc);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .welcome-subtitle {
+        font-size: 16px;
+        color: #b4a6c6;
+        margin-bottom: 32px;
+        line-height: 1.6;
+      }
+
+      .cta-button {
+        padding: 18px 48px;
+        font-size: 16px;
+        font-weight: 600;
+        background: linear-gradient(135deg, #a855f7, #6366f1);
+        border: none;
+        border-radius: 14px;
+        color: #ffffff;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 32px rgba(168, 85, 247, 0.4);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cta-button::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.3),
+          transparent
+        );
+        transition: left 0.6s ease;
+      }
+
+      .cta-button:hover::before {
+        left: 100%;
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 48px rgba(168, 85, 247, 0.6);
+      }
+
+      /* Stats Section */
+      .stats-section {
+        background: rgba(26, 6, 45, 0.6);
+        border: 1px solid rgba(168, 85, 247, 0.15);
+        border-radius: 24px;
+        padding: 40px;
+        backdrop-filter: blur(20px);
+      }
+
+      .stats-header {
+        text-align: center;
+        margin-bottom: 40px;
+      }
+
+      .stats-header h2 {
+        font-size: 24px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .stats-header p {
+        color: #8b7aa8;
+        font-size: 14px;
+      }
+
+      /* Circular Stats */
+      .circular-stats {
+        display: flex;
+        justify-content: center;
+        gap: 60px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+      }
+
+      .circle-stat {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .circle-wrapper {
+        position: relative;
+        width: 160px;
+        height: 160px;
+      }
+
+      .circle-bg {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: rgba(42, 14, 68, 0.8);
+        box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+      }
+
+      .circle-progress {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: conic-gradient(
+          from -90deg,
+          var(--circle-color) var(--progress),
+          transparent var(--progress)
+        );
+        mask: radial-gradient(circle, transparent 65%, black 65%);
+        -webkit-mask: radial-gradient(circle, transparent 65%, black 65%);
+        filter: drop-shadow(0 0 10px var(--circle-glow));
+      }
+
+      .circle-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .circle-icon {
+        font-size: 24px;
+        opacity: 0.6;
+        margin-bottom: 4px;
+      }
+
+      .circle-value {
+        font-size: 36px;
+        font-weight: 800;
+        color: #ffffff;
+        line-height: 1;
+      }
+
+      .circle-label {
+        font-size: 11px;
+        color: #8b7aa8;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 8px;
+        font-weight: 600;
+      }
+
+      .circle-stat:nth-child(1) {
+        --circle-color: #a855f7;
+        --circle-glow: rgba(168, 85, 247, 0.5);
+        --progress: 250deg;
+      }
+
+      .circle-stat:nth-child(2) {
+        --circle-color: #3b82f6;
+        --circle-glow: rgba(59, 130, 246, 0.5);
+        --progress: 86deg;
+      }
+
+      .circle-stat:nth-child(3) {
+        --circle-color: #10b981;
+        --circle-glow: rgba(16, 185, 129, 0.5);
+        --progress: 310deg;
+      }
+
+      /* Additional Stats */
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .stat-card {
+        background: rgba(42, 14, 68, 0.6);
+        border: 1px solid rgba(168, 85, 247, 0.15);
+        border-radius: 16px;
+        padding: 24px;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(168, 85, 247, 0.3);
+        box-shadow: 0 8px 24px rgba(168, 85, 247, 0.2);
+      }
+
+      .stat-icon {
+        font-size: 32px;
+        margin-bottom: 12px;
+        filter: drop-shadow(0 2px 8px rgba(168, 85, 247, 0.3));
+      }
+
+      .stat-value {
+        font-size: 28px;
+        font-weight: 700;
+        color: #c084fc;
+        margin-bottom: 6px;
+      }
+
+      .stat-label {
+        color: #8b7aa8;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      /* Profile */
+      .profile-section {
+        background: rgba(26, 6, 45, 0.6);
+        border: 1px solid rgba(168, 85, 247, 0.15);
+        border-radius: 20px;
+        padding: 32px;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        backdrop-filter: blur(20px);
+      }
+
+      .profile-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #a855f7, #6366f1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 32px;
+        font-weight: 700;
+        border: 3px solid rgba(168, 85, 247, 0.3);
+        box-shadow: 0 4px 20px rgba(168, 85, 247, 0.4);
+      }
+
+      .profile-info h3 {
+        font-size: 22px;
+        margin-bottom: 6px;
+      }
+
+      .profile-info p {
+        color: #8b7aa8;
+        font-size: 15px;
+      }
+
+      @media (max-width: 1200px) {
+        .main-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .stats-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header {
+          padding: 16px 20px;
+        }
+
+        .container {
+          padding: 40px 20px;
+        }
+
+        .circular-stats {
+          gap: 30px;
+        }
+
+        .circle-wrapper {
+          width: 130px;
+          height: 130px;
+        }
+
+        .circle-value {
+          font-size: 28px;
+        }
+
+        .stats-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .profile-section {
+          flex-direction: column;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="logo-icon">📚</div>
+        <div class="header-text">
+          <h1>Привіт, Alina! 👋</h1>
+          <p>Рівень: ELEMENTARY</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" title="Settings">⚙️</button>
+        <button class="logout-btn">Вийти</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- Main Grid -->
+      <div class="main-grid">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+          <h2 class="section-title">Модулі навчання</h2>
+
+          <div class="module-card">
+            <div class="module-header">
+              <div class="module-icon reading-icon">📚</div>
+              <div class="module-info">
+                <h3>Читання</h3>
+                <p>Натисніть, щоб почати</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-card">
+            <div class="module-header">
+              <div class="module-icon writing-icon">✍️</div>
+              <div class="module-info">
+                <h3>Письмо</h3>
+                <p>Натисніть, щоб почати</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="module-card">
+            <div class="module-header">
+              <div class="module-icon listening-icon">🎧</div>
+              <div class="module-info">
+                <h3>Слухання</h3>
+                <p>Натисніть, щоб почати</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+          <!-- Welcome Section -->
+          <section class="welcome-section">
+            <div class="welcome-content">
+              <div class="welcome-icon">📖</div>
+              <h1 class="welcome-title">
+                Ласкаво просимо до вашого особистого кабінету!
+              </h1>
+              <p class="welcome-subtitle">
+                Ви успішно встановили рівень англійської ELEMENTARY. Тепер ви
+                можете почати навчання!
+              </p>
+              <button class="cta-button">Розпочати навчання</button>
+            </div>
+          </section>
+
+          <!-- Stats Section -->
+          <section class="stats-section">
+            <div class="stats-header">
+              <h2>Ваш прогрес</h2>
+              <p>Продовжуйте навчатися кожен день</p>
+            </div>
+
+            <!-- Circular Stats -->
+            <div class="circular-stats">
+              <div class="circle-stat">
+                <div class="circle-wrapper">
+                  <div class="circle-bg"></div>
+                  <div class="circle-progress"></div>
+                  <div class="circle-content">
+                    <div class="circle-icon">🏆</div>
+                    <span class="circle-value">15</span>
+                  </div>
+                </div>
+                <span class="circle-label">Уроки</span>
+              </div>
+
+              <div class="circle-stat">
+                <div class="circle-wrapper">
+                  <div class="circle-bg"></div>
+                  <div class="circle-progress"></div>
+                  <div class="circle-content">
+                    <div class="circle-icon">📈</div>
+                    <span class="circle-value">6</span>
+                  </div>
+                </div>
+                <span class="circle-label">Дні підряд</span>
+              </div>
+
+              <div class="circle-stat">
+                <div class="circle-wrapper">
+                  <div class="circle-bg"></div>
+                  <div class="circle-progress"></div>
+                  <div class="circle-content">
+                    <div class="circle-icon">📚</div>
+                    <span class="circle-value">280</span>
+                  </div>
+                </div>
+                <span class="circle-label">Слова</span>
+              </div>
+            </div>
+
+            <!-- Additional Stats -->
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-value">12.5</div>
+                <div class="stat-label">Годин навчання</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-value">89%</div>
+                <div class="stat-label">Точність</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-value">1,240</div>
+                <div class="stat-label">Зірок зібрано</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">🏅</div>
+                <div class="stat-value">8</div>
+                <div class="stat-label">Досягнень</div>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+
+      <!-- Profile -->
+      <section class="profile-section">
+        <div class="profile-avatar">АІ</div>
+        <div class="profile-info">
+          <h3>Alina Ivanenko</h3>
+          <p>alina.ivanenko@example.com</p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

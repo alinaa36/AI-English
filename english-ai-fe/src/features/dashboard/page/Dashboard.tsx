@@ -10,45 +10,27 @@ import { DashboardHeader } from "../components/DashboardHeader";
 import { StatsCard } from "../components/StatsCard";
 import { UserInfoSection } from "../components/UserInfoSections";
 import { WelcomeSection } from "../components/WelcomeSection";
+import { ActivitySelector } from "../components/ActivitySelector"; // ПЕРЕВІРТЕ ШЛЯХ
+import { useNavigate } from "react-router-dom";
 import { containerVariants, itemVariants } from "../../common/animation/constants";
 
 export const Dashboard: React.FC = () => {
   const { user, loading, error } = useCurrentUser();
+  const navigate = useNavigate();
 
-  const handleStartLearning = () => {
-    console.log("Start learning");
+  const handleActivitySelect = (id: string) => {
+    navigate(`/${id}`);
   };
 
   if (loading) return <LoadingState />;
-
-  if (error) {
-    return (
-      <PageLayout>
-        <div className="min-h-screen flex items-center justify-center p-4">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-          >
-            <Card
-              gradient="from-red-900/40 to-red-800/40"
-              border="border-red-500/30"
-            >
-              <p className="text-red-400 text-center mb-4">{error.message}</p>
-              <Button variant="danger" fullWidth>
-                Повернутися до входу
-              </Button>
-            </Card>
-          </motion.div>
-        </div>
-      </PageLayout>
-    );
-  }
-
-  if (!user) return null;
+  if (error || !user) return null;
 
   return (
     <PageLayout fullScreen>
       <DashboardHeader user={user} onLogout={() => {}} />
+
+      {/* 1. Меню тепер "в пустоті" зліва */}
+      <ActivitySelector onSelect={handleActivitySelect} />
 
       <AnimatePresence mode="wait">
         <motion.main
@@ -57,60 +39,51 @@ export const Dashboard: React.FC = () => {
           initial="initial"
           animate="animate"
           exit="exit"
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+          className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col items-center"
         >
-          <motion.div 
-            variants={itemVariants} 
-            className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8"
+          {/* Статистика */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3, duration: 0.8 }}
+            className="flex flex-wrap justify-center gap-12 md:gap-20 my-12"
           >
             <StatsCard
-              title="Завершених уроків"
-              value={0}
+              title="Уроки"
+              value={15}
+              maxValue={25}
               icon={Trophy}
-              colors={{
-                gradient: "from-purple-500/20 to-indigo-500/20",
-                border: "border-purple-700/30",
-                iconBg: "bg-purple-500/30",
-                iconColor: "text-purple-400",
-                textColor: "text-purple-200",
-              }}
+              colors={{ iconColor: "text-purple-400", strokeColor: "#a855f7" }}
             />
             <StatsCard
-              title="Днів підряд"
-              value={0}
+              title="Дні"
+              value={6}
+              maxValue={7}
               icon={TrendingUp}
-              colors={{
-                gradient: "from-blue-500/20 to-cyan-500/20",
-                border: "border-blue-700/30",
-                iconBg: "bg-blue-500/30",
-                iconColor: "text-blue-400",
-                textColor: "text-blue-200",
-              }}
+              colors={{ iconColor: "text-blue-400", strokeColor: "#3b82f6" }}
             />
             <StatsCard
-              title="Вивчено слів"
-              value={0}
+              title="Слова"
+              value={280}
+              maxValue={500}
               icon={BookOpen}
-              colors={{
-                gradient: "from-green-500/20 to-emerald-500/20",
-                border: "border-green-700/30",
-                iconBg: "bg-green-500/30",
-                iconColor: "text-green-400",
-                textColor: "text-green-200",
-              }}
+              colors={{ iconColor: "text-emerald-400", strokeColor: "#10b981" }}
             />
           </motion.div>
 
-          <motion.div variants={itemVariants}>
-            <WelcomeSection
-              englishLevel={user.english || ""}
-              onStartLearning={handleStartLearning}
-            />
-          </motion.div>
+          {/* Секції Welcome та UserInfo */}
+          <div className="w-full space-y-8">
+            <motion.div variants={itemVariants}>
+              <WelcomeSection
+                englishLevel={user.english || ""}
+                onStartLearning={() => {}}
+              />
+            </motion.div>
 
-          <motion.div variants={itemVariants} className="mt-8">
-            <UserInfoSection user={user} />
-          </motion.div>
+            <motion.div variants={itemVariants}>
+              <UserInfoSection user={user} />
+            </motion.div>
+          </div>
         </motion.main>
       </AnimatePresence>
     </PageLayout>

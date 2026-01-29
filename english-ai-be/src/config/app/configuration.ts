@@ -20,5 +20,10 @@ export default () => ({
     expRefresh: +getEnvVar('REFRESH_TOKEN_EXPIRY'),
     sameSite: getEnvVar('COOKIE_SAME_SITE'),
     path: getEnvVar('GRAPHQL_PATH')
+  },
+  cache: {
+    host: getEnvVar('REDIS_HOST'),
+    port: +getEnvVar('REDIS_PORT'),
   }
+
 });

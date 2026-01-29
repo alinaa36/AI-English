@@ -14,7 +14,6 @@ async function bootstrap() {
     origin: ['http://localhost:5173', 'http://192.168.0.42:5173'],
     credentials: true,
   });
-  app.useGlobalFilters(new GraphqlExceptionFilter())
 
   app.useGlobalPipes(
     new ValidationPipe({
