@@ -13,7 +13,7 @@ export const UserInfoSection: React.FC<UserInfoSectionProps> = ({ user }) => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
         <div>
           <p className="text-purple-300/70 mb-1">Повне ім'я</p>
-          <p className="text-white font-medium">{user.name} {user.surname}</p>
+          <p className="text-white font-medium">{user.name} {user.surname ?? null}</p>
         </div>
         <div>
           <p className="text-purple-300/70 mb-1">Email</p>

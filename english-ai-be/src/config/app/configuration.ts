@@ -24,6 +24,11 @@ export default () => ({
   cache: {
     host: getEnvVar('REDIS_HOST'),
     port: +getEnvVar('REDIS_PORT'),
+  },
+  google: {
+    clientID: getEnvVar('GOOGLE_CLIENT_ID'),
+    clientSecret: getEnvVar('GOOGLE_CLIENT_SECRET'),
+    callbackURL: getEnvVar('GOOGLE_CALLBACK_URL'),  
   }
 
 });

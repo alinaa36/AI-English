@@ -8,6 +8,7 @@ import { User } from 'src/modules/common/decorators/user.decorator';
 import { UseGuards } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { RefreshGuard } from 'src/modules/common/quards/auth.refresh-quard';
+import { AccessGuard } from 'src/modules/common/quards/auth.access-quard';
 
 @Resolver()
 export class AuthResolver {
@@ -38,6 +39,15 @@ export class AuthResolver {
     @User('sub') userId: string,
   ) {
     await this.authService.refreshTokens(res, userId);
+    return true;
+  }
+
+  @UseGuards(AccessGuard)
+  @Mutation(() => Boolean)
+  async logout(
+    @Context() { res }: { res: Response },
+  ) {
+    await this.authService.logout(res);
     return true;
   }
 }

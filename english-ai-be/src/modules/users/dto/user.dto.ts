@@ -10,12 +10,15 @@ export class UserDto {
   @Field()
   email: string;
 
-  @Field()
+  @Field({nullable: true})
   name: string;
 
-  @Field()
+  @Field({nullable: true})
   surname: string;
 
   @Field(() => String, { nullable: true })
   english?: string;
+
+  @Field(() => Boolean)
+  isCompleteProfile: boolean;
 }

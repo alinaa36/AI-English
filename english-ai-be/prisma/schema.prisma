@@ -21,15 +21,21 @@ enum Role {
 }
 
 model User {
-  id        String       @id @default(uuid())
-  name      String
-  surname   String
-  email     String       @unique
-  password  String
-  english   EnglishLevel @default(BEGINNER)
-  userWords UserWord[]
-  role      Role         @default(USER)
-  createdAt DateTime     @default(now())
+  id       String  @id @default(uuid())
+  name     String
+  surname  String?
+  email    String  @unique
+  password String?
+
+  provider   String? @default("local")
+  providerId String? @unique
+  picture    String?
+
+  english           EnglishLevel @default(BEGINNER)
+  userWords         UserWord[]
+  role              Role         @default(USER)
+  isProfileComplete Boolean      @default(false)
+  createdAt         DateTime     @default(now())
 
   readingProgress   ReadingProgress[]
   readingStatistics ReadingStatistics[]

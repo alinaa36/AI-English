@@ -1,12 +1,15 @@
 import { Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
+import { JwtSignOptions } from '@nestjs/jwt';
+
+type JwtExpiresIn = JwtSignOptions['expiresIn'];
 
 @Injectable()
 export class AppConfig {
   readonly jwt: {
     secret: string;
-    accessTokenExpiresIn: string;
-    refreshTokenExpiresIn: string;
+    accessTokenExpiresIn: JwtExpiresIn;
+    refreshTokenExpiresIn: JwtExpiresIn;
   };
 
   readonly cookie: {
@@ -26,6 +29,12 @@ export class AppConfig {
     port: number;
   };
 
+  readonly google: { 
+    clientId: string;
+    clientSecret: string;
+    callbackURL: string;
+  };
+
   readonly port: number;
 
   constructor(private configService: ConfigService) {
@@ -33,10 +42,10 @@ export class AppConfig {
 
     this.jwt = {
       secret: this.configService.get<string>('jwt.secret')!,
-      accessTokenExpiresIn: this.configService.get<string>(
+      accessTokenExpiresIn: this.configService.get<JwtExpiresIn>(
         'jwt.accessTokenExpiresIn',
       )!,
-      refreshTokenExpiresIn: this.configService.get<string>(
+      refreshTokenExpiresIn: this.configService.get<JwtExpiresIn>(
         'jwt.refreshTokenExpiresIn',
       )!,
     };
@@ -56,6 +65,12 @@ export class AppConfig {
     this.cache = {
       host: this.configService.get<string>('cache.host')!,
       port: this.configService.get<number>('cache.port')!,
+    };
+
+    this.google = { 
+      clientId: this.configService.get<string>('google.clientID')!,
+      clientSecret: this.configService.get<string>('google.clientSecret')!,
+      callbackURL: this.configService.get<string>('google.callbackURL')!,
     };
   }
 }

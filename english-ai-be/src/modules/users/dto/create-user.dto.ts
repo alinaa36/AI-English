@@ -1,6 +1,7 @@
 import { Field, InputType } from '@nestjs/graphql';
 import { EnglishLevel, Role } from '@prisma/client';
 import {
+  IsBoolean,
   IsEmail,
   IsEnum,
   IsNotEmpty,
@@ -21,10 +22,10 @@ export class CreateUserDto {
 
   @Field()
   @IsString()
+  @IsOptional()
   @IsNotEmpty({ message: VALIDATION_MESSAGES.NOT_EMPTY('Surname') })
   @Matches(/\S/, { message: VALIDATION_MESSAGES.ONLY_SPACES('Surname') })
-  surname: string;
-
+  surname?: string;
 
   @Field()
   @IsEmail()
@@ -37,12 +38,30 @@ export class CreateUserDto {
 
   @Field()
   @IsEnum(EnglishLevel)
-  english: EnglishLevel;
+  @IsOptional()
+  english?: EnglishLevel;
 
   @Field()
   @IsString()
+  @IsOptional()
   @IsNotEmpty({ message: VALIDATION_MESSAGES.NOT_EMPTY('Name') })
   @Matches(/\S/, { message: VALIDATION_MESSAGES.ONLY_SPACES('Name') })
   @MinLength(8, { message: VALIDATION_MESSAGES.MIN_LENGTH('Password', 8) })
-  password: string;
+  password?: string;
+
+  @IsString()
+  @IsOptional()
+  provider?: string;
+
+  @IsString()
+  @IsOptional()
+  providerId?: string;
+
+  @IsString()
+  @IsOptional()
+  picture?: string;
+
+  @IsBoolean()
+  @IsOptional()
+  isCompleteProfile?: boolean;
 }
