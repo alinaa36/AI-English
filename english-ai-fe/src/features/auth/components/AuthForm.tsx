@@ -12,12 +12,16 @@ export const AuthForm: React.FC = () => {
   const { formData, error, loading, handleInputChange, handleSubmit } =
     useRegister();
 
+  const handleGoogleLogin = () => {
+    window.location.href = "http://localhost:3000/auth/google";
+  };
+
   return (
     <PageLayout>
       <div className="min-h-screen flex items-center justify-center p-4 overflow-hidden">
         <AnimatePresence mode="wait">
           <motion.div
-            key="register-page" 
+            key="register-page"
             variants={pageVariants}
             initial="initial"
             animate="animate"
@@ -104,6 +108,16 @@ export const AuthForm: React.FC = () => {
                   Увійти
                 </a>
               </div>
+              <Button
+                onClick={handleGoogleLogin}
+                fullWidth
+                size="lg"
+                variant="secondary"
+                className="flex items-center justify-center gap-3 bg-white text-black hover:bg-gray-100"
+              >
+                <img src="/google.svg" alt="Google" className="w-5 h-5" />
+                Продовжити з Google
+              </Button>
             </motion.div>
           </motion.div>
         </AnimatePresence>

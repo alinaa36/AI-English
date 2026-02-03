@@ -1,7 +1,7 @@
 import { Args, Mutation, Query, Resolver } from '@nestjs/graphql';
 import { UserService } from '../services/user.service';
 import { CreateUserDto } from '../dto/create-user.dto';
-import { UpdateUserDto } from '../dto/update-level.dto';
+import { isCompleteProfileDto } from '../dto/update-level.dto';
 import { UseGuards } from '@nestjs/common';
 import { User } from 'src/modules/common/decorators/user.decorator';
 import { UserDto } from '../dto/user.dto';
@@ -19,9 +19,9 @@ export class UserResolver {
   @Mutation(() => UserDto)
   async updateUser(
     @User('sub') userId: string,
-    @Args('input') input: UpdateUserDto,
+    @Args('input') input: isCompleteProfileDto,
   ) {
-    return this.userService.updateUser(userId, input);
+    return this.userService.isCompleteProfile(userId, input);
   }
 
   @UseGuards(AccessGuard)

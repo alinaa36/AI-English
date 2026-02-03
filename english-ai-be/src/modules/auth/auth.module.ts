@@ -7,6 +7,8 @@ import { PassportModule } from '@nestjs/passport';
 import { AppConfigModule } from 'src/config/app/config.module';
 import { JwtStrategy } from '../common/strategy/jwt.access-strategy';
 import { JwtRefreshStrategy } from '../common/strategy/jwt.refresh-strategy';
+import { AuthController } from './controllers/auth.controller';
+import { GoogleStrategy } from '../common/strategy/jwt.google-strategy';
 
 @Module({
   imports: [
@@ -18,7 +20,8 @@ import { JwtRefreshStrategy } from '../common/strategy/jwt.refresh-strategy';
       secret: process.env.JWT_SECRET,
     }),
   ],
-  providers: [AuthService, AuthResolver, JwtStrategy, JwtRefreshStrategy],
+  controllers: [AuthController],
+  providers: [AuthService, AuthResolver, JwtStrategy, JwtRefreshStrategy, GoogleStrategy],
   exports: [ PassportModule],
 })
 export class AuthModule {}

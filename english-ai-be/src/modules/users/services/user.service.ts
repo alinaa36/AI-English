@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from '../dto/create-user.dto';
 import { UserRepository } from '../repository/user.repository';
-import { UpdateUserDto } from '../dto/update-level.dto';
+import { isCompleteProfileDto } from '../dto/update-level.dto';
 
 @Injectable()
 export class UserService {
@@ -11,8 +11,8 @@ export class UserService {
     return await this.userRepository.create(createUserDto);
   }
 
-  async updateUser(id: string, updateData: UpdateUserDto) {
-    return await this.userRepository.update({ id }, updateData);
+  async isCompleteProfile(id: string, updateData: isCompleteProfileDto) {
+    return await this.userRepository.update({ id }, {...updateData, isProfileComplete: true});
   }
 
   async findByEmail(email: string) {
@@ -20,5 +20,9 @@ export class UserService {
   }
   async getUserById(id: string) {
     return await this.userRepository.findOne({ id });
+  }
+
+  async updateUser(id: string, updateData: Partial<CreateUserDto>) {
+    return await this.userRepository.update({ id }, updateData);
   }
 }

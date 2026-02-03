@@ -11,3 +11,9 @@ export const GET_CURRENT_USER = gql`
     }
   }
 `;
+
+export const LOGOUT = gql`
+  mutation Logout {
+    logout
+  }
+`;

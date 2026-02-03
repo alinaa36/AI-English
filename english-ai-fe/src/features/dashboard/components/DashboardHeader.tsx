@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { BookOpen, LogOut, Settings } from "lucide-react";
 import { Header } from "../../common/components/Layout/Header";
 import type { User } from "../types/dashboard.types";
+import { useLogout } from "../hooks/useLogout";
 interface DashboardHeaderProps {
   user: User;
   onLogout: () => void;
@@ -13,6 +14,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
   onLogout,
 }) => {
   const navigate = useNavigate();
+  const { logout, loading } = useLogout();
 
   return (
     <Header>
@@ -42,7 +44,7 @@ export const DashboardHeader: React.FC<DashboardHeaderProps> = ({
             <Settings className="w-5 h-5 text-purple-300" />
           </button>
           <button
-            onClick={onLogout}
+            onClick={logout}
             className="flex items-center space-x-2 px-4 py-2 bg-red-500/10 hover:bg-red-500/20 text-red-400 rounded-lg transition-colors"
           >
             <LogOut className="w-4 h-4" />
