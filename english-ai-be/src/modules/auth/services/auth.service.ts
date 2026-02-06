@@ -17,6 +17,7 @@ import { JwtPayload } from '../interfeces/payload.interface';
 import { GoogleReq } from '../types/google-req.type';
 import { AuthProvider } from '../enums/auth-provider.enum';
 import { User } from '@prisma/client';
+import { FirebaseRepository } from 'src/modules/firebase/service/firebase.repository';
 
 @Injectable()
 export class AuthService {
@@ -25,6 +26,7 @@ export class AuthService {
     private readonly jwtService: JwtService,
     private readonly userService: UserService,
     private readonly appConfig: AppConfig,
+    private readonly firebaseRepository: FirebaseRepository,
   ) {}
 
   async register(res: Response, data: RegisterDto): Promise<RegisterResponse> {

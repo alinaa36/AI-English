@@ -29,10 +29,22 @@ export class AppConfig {
     port: number;
   };
 
-  readonly google: { 
+  readonly google: {
     clientId: string;
     clientSecret: string;
     callbackURL: string;
+  };
+
+  readonly firebase: {
+    projectId: string;
+    privatekeyId: string;
+    privateKey: string;
+    clientEmail: string;
+    clientId: string;
+    authUri: string;
+    tokenUri: string;
+    authProviderX509CertUrl: string;
+    clientX509CertUrl: string;
   };
 
   readonly port: number;
@@ -67,10 +79,26 @@ export class AppConfig {
       port: this.configService.get<number>('cache.port')!,
     };
 
-    this.google = { 
+    this.google = {
       clientId: this.configService.get<string>('google.clientID')!,
       clientSecret: this.configService.get<string>('google.clientSecret')!,
       callbackURL: this.configService.get<string>('google.callbackURL')!,
+    };
+
+    this.firebase = {
+      projectId: this.configService.get<string>('firebase.projectId')!,
+      privatekeyId: this.configService.get<string>('firebase.privatekeyId')!,
+      privateKey: this.configService.get<string>('firebase.privateKey')!,
+      clientEmail: this.configService.get<string>('firebase.clientEmail')!,
+      clientId: this.configService.get<string>('firebase.clientId')!,
+      authUri: this.configService.get<string>('firebase.authUri')!,
+      tokenUri: this.configService.get<string>('firebase.tokenUri')!,
+      authProviderX509CertUrl: this.configService.get<string>(
+        'firebase.authProviderX509CertUrl',
+      )!,
+      clientX509CertUrl: this.configService.get<string>(
+        'firebase.clientX509CertUrl',
+      )!,
     };
   }
 }
